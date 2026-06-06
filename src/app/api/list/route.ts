@@ -27,8 +27,10 @@ export async function GET(req: NextRequest) {
       const categoryDoc = await categoryCollection.findOne({ name: category });
       if (categoryDoc) {
         const postIds = categoryDoc.postIds; // 해당 카테고리에 속하는 게시글 ID 배열
-        // 해당 ID를 가진 게시글 조회
-        posts = await postCollection.find({ _id: { $in: postIds } }).toArray();
+        // 해당 ID를 가진 게시글 조회 (published가 true인 것만)
+        posts = await postCollection
+          .find({ _id: { $in: postIds }, published: true })
+          .toArray();
       }
 
       console.log(
@@ -37,8 +39,8 @@ export async function GET(req: NextRequest) {
         "ms"
       );
     } else {
-      // 카테고리가 없으면 모든 게시글 조회
-      posts = await postCollection.find({}).toArray();
+      // 카테고리가 없으면 모든 게시글 조회 (published가 true인 것만)
+      posts = await postCollection.find({ published: true }).toArray();
 
       console.log("모든 게시글 조회 완료:", Date.now() - startTime, "ms");
     }
