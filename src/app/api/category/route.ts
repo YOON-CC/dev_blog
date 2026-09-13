@@ -1,6 +1,9 @@
 import { connectDB } from "@/utils/database";
 import { NextRequest, NextResponse } from "next/server";
 
+// GET 라우트가 빌드 시점에 정적으로 캐싱되어 카테고리가 갱신되지 않는 문제 방지
+export const dynamic = "force-dynamic";
+
 export async function GET(req: NextRequest) {
   try {
     const db = (await connectDB).db("forum");
