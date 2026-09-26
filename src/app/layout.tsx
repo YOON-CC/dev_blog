@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -19,17 +19,16 @@ export const metadata: Metadata = {
   keywords: "윤찬, YOON-CC, YOON-CC, 조윤찬",
   authors: [{ name: "윤찬", url: "https://github.com/YOON-CC" }],
   robots: "index, follow",
-  themeColor: "#ffffff",
   openGraph: {
     title: "윤찬 - FE의 개발노트 입니다.",
     description: "윤찬(YOON-CC)의 개발노트 입니다.",
-    url: "https://www.dev-chan.site/",
+    url: "https://yoon-cc.github.io/",
     siteName: "윤찬",
     images: [
       {
-        url: "https://www.dev-chan.site/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fchan.7099a3e7.jpg&w=128&q=75",
-        width: 1200,
-        height: 630,
+        url: "https://yoon-cc.github.io/og-image.jpg",
+        width: 1080,
+        height: 1080,
         alt: "윤찬 - 개발노트트",
       },
     ],
@@ -39,6 +38,10 @@ export const metadata: Metadata = {
   icons: {
     icon: "/favicon.ico",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({
@@ -58,11 +61,11 @@ export default function RootLayout({
           property="og:description"
           content="윤찬(YOON-CC)의 개발노트 입니다."
         />
-        <meta property="og:url" content="https://www.dev-chan.site/" />
+        <meta property="og:url" content="https://yoon-cc.github.io/" />
         <meta property="og:site_name" content="개발자 윤찬" />
         <meta
           property="og:image"
-          content="https://yourwebsite.com/og-image-linter.png"
+          content="https://yoon-cc.github.io/og-image.jpg"
         />
         <meta property="og:locale" content="ko_KR" />
       </head>
